@@ -1,0 +1,8 @@
+[
+  {"source_id": "esma",  "name": "ESMA",  "country": "EU", "level": "eu",   "kind": "file", "path": "esma.json"},
+  {"source_id": "eba",   "name": "EBA",   "country": "EU", "level": "eu",   "kind": "file", "path": "eba.json"},
+  {"source_id": "bafin", "name": "BaFin", "country": "DE", "level": "home", "kind": "file", "path": "bafin.json"},
+  {"source_id": "afm",   "name": "AFM",   "country": "NL", "level": "host", "kind": "file", "path": "afm.json"},
+  {"source_id": "cnmv",  "name": "CNMV",  "country": "ES", "level": "host", "kind": "file", "path": "cnmv.json"},
+  {"source_id": "amf",   "name": "AMF",   "country": "FR", "level": "host", "kind": "file", "path": "amf.json"}
+]

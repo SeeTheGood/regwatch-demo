@@ -1,0 +1,61 @@
+{
+  "_note": "REAL excerpts in German, retrieved 2026-12-06 via Tavily from bafin.de. English renderings were added for the offline reasoner. Labels are illustrative.",
+  "items": [
+    {
+      "doc_id": "BAFIN-IKT-RM",
+      "source": "BaFin",
+      "country": "DE",
+      "level": "home",
+      "language": "de",
+      "title": "IKT-Risikomanagement und IKT-Drittparteienrisikomanagement",
+      "published": "2026-12-06",
+      "date_note": "No date shown on the page; retrieval date used.",
+      "effective_date": null,
+      "url": "https://www.bafin.de/DE/unternehmen-maerkte/aufsicht/alle-unternehmen/it-cybersicherheit/ikt-risikomanagement/ikt-risikomanagement_node.html",
+      "articles": [
+        {
+          "ref": "Management des IKT-Drittparteienrisikos (1)",
+          "text": "Außerdem müssen Sie bei IKT-Dienstleistungen zur Unterstützung kritischer oder wichtiger Funktionen eine Ausstiegsstrategie haben.",
+          "en": "In addition, you must have an exit strategy for ICT services supporting critical or important functions."
+        },
+        {
+          "ref": "Management des IKT-Drittparteienrisikos (2)",
+          "text": "Ihre IKT-Vertragsbeziehungen erfassen Sie in einem Informationsregister.",
+          "en": "You record your ICT contractual arrangements in a register of information."
+        },
+        {
+          "ref": "Management des IKT-Drittparteienrisikos (3)",
+          "text": "Finanzunternehmen müssen auch die Risiken überwachen und steuern, die sich aus der Untervergabe von IKT-Dienstleistungen ergeben, die kritische oder wichtige Funktionen unterstützen.",
+          "en": "Financial entities must also monitor and manage the risks arising from the subcontracting of ICT services that support critical or important functions."
+        }
+      ],
+      "label": {
+        "relevant": true,
+        "obligations": 3
+      }
+    },
+    {
+      "doc_id": "BAFIN-FAQ-DORA-REGISTER",
+      "source": "BaFin",
+      "country": "DE",
+      "level": "home",
+      "language": "de",
+      "title": "FAQs zu DORA – Informationsregister",
+      "published": "2026-12-06",
+      "date_note": "No date shown on the page; retrieval date used.",
+      "effective_date": null,
+      "url": "https://www.bafin.de/SharedDocs/Fragen-antworten/DE/faq-dora/faq-dora_node.html",
+      "articles": [
+        {
+          "ref": "Informationsregister",
+          "text": "Für IKT-Dienstleistungen, die kritische oder wichtige Funktionen des Finanzunternehmens unterstützen, soll das Register auch Informationen zu sämtlichen Unterauftragnehmern enthalten, die die Erbringung der IKT-Dienstleistung wirksam unterstützen.",
+          "en": "For ICT services supporting critical or important functions of the financial entity, the register should also contain information on all subcontractors that effectively support the provision of the ICT service."
+        }
+      ],
+      "label": {
+        "relevant": true,
+        "obligations": 1
+      }
+    }
+  ]
+}

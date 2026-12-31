@@ -1,0 +1,55 @@
+{
+  "_note": "REAL excerpts in French, retrieved 2026-12-06 via Tavily from amf-france.org. English renderings added for the offline reasoner. Labels are illustrative.",
+  "items": [
+    {
+      "doc_id": "AMF-DOCTRINE-COMPLEX-CRYPTO-2025",
+      "source": "AMF",
+      "country": "FR",
+      "level": "host",
+      "language": "fr",
+      "title": "L'AMF adapte sa doctrine sur les produits financiers complexes face à l’essor des crypto-actifs",
+      "published": "2025-12-08",
+      "date_note": "Publication date as reported by the search index.",
+      "effective_date": null,
+      "url": "https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/lamf-adapte-sa-doctrine-sur-les-produits-financiers-complexes-face-lessor-des-crypto-actifs",
+      "articles": [
+        {
+          "ref": "Conditions (conservation)",
+          "text": "la conservation des crypto-actifs : celle-ci devra impérativement être confiée à un prestataire ayant obtenu un agrément MiCA pour ce service.",
+          "en": "custody of the crypto-assets: it must be entrusted to a provider authorised under MiCA for that service."
+        },
+        {
+          "ref": "Conditions (structure)",
+          "text": "la structure du produit : l’AMF impose l’absence d’effet de levier ou de composante discrétionnaire ;",
+          "en": "product structure: the AMF requires no leverage and no discretionary component;"
+        }
+      ],
+      "label": {
+        "relevant": true,
+        "obligations": 2
+      }
+    },
+    {
+      "doc_id": "AMF-ALERTE-PSAN-2021",
+      "source": "AMF",
+      "country": "FR",
+      "level": "host",
+      "language": "fr",
+      "title": "L'AMF alerte les épargnants sur l'importance de consulter la liste blanche des prestataires de services sur actifs numériques (PSAN)",
+      "published": "2021-07-28",
+      "date_note": "Publication date as reported by the search index.",
+      "effective_date": null,
+      "url": "https://www.amf-france.org/fr/actualites-publications/actualites/lamf-alerte-les-epargnants-sur-limportance-de-consulter-la-liste-blanche-des-prestataires-de",
+      "articles": [
+        {
+          "ref": "Alerte",
+          "text": "L'AMF appelle les épargnants à la plus grande vigilance face à des propositions d’investissement en crypto-actifs. Le régulateur rappelle l’existence d’une liste blanche de PSAN enregistrés sur son site web et l’importance de s’y référer avant d’investir en crypto-actifs.",
+          "en": "The AMF calls on savers to be extremely vigilant about investment offers in crypto-assets. The regulator recalls the existence of a white list of registered PSANs on its website and the importance of checking it before investing in crypto-assets."
+        }
+      ],
+      "label": {
+        "relevant": false
+      }
+    }
+  ]
+}

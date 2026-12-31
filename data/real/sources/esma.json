@@ -1,0 +1,31 @@
+{
+  "_note": "REAL excerpts, retrieved 2026-12-06 via Tavily from esma.europa.eu. Short verbatim excerpts only; full text at the URL. Relevance labels are illustrative, not compliance-validated.",
+  "items": [
+    {
+      "doc_id": "ESMA35-24871704-2922",
+      "source": "ESMA",
+      "country": "EU",
+      "level": "eu",
+      "language": "en",
+      "title": "Guidelines for the criteria on the assessment of knowledge and competence under the Markets in Crypto Assets Regulation (MiCA)",
+      "published": "2026-01-01",
+      "date_note": "Month taken from the ESMA file path (2026-01); exact day not checked. Guidelines apply 6 months after publication in all EU languages.",
+      "effective_date": null,
+      "url": "https://www.esma.europa.eu/sites/default/files/2026-01/ESMA35-24871704-2922_Guidelines_for_the_criteria_on_the_assessment_of_knowledge_and_competence_under_MiCA.pdf",
+      "articles": [
+        {
+          "ref": "Para. 14",
+          "text": "Crypto-asset service providers should ensure that staff know, understand, and apply the crypto-asset service provider’s internal policies and procedures designed to ensure compliance with MiCA."
+        },
+        {
+          "ref": "Para. 19",
+          "text": "Crypto-asset service providers should ensure that staff giving information about crypto-assets or crypto-asset services on their behalf have obtained, prior to providing such information, the relevant knowledge and competence on the points set out in paragraph 18."
+        }
+      ],
+      "label": {
+        "relevant": true,
+        "obligations": 2
+      }
+    }
+  ]
+}

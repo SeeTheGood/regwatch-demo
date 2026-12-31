@@ -1,0 +1,5 @@
+# Direct runtime dependencies for the offline web demo (Python 3.12).
+langgraph==1.2.25
+pydantic==2.14.4
+fastapi==0.165.2
+uvicorn==0.55.0

@@ -1,0 +1,27 @@
+{
+  "_note": "REAL excerpt, retrieved 2026-12-06 via Tavily from eba.europa.eu. Mortgage lending is in scope for the hypothetical financial institution. Label is illustrative.",
+  "items": [
+    {
+      "doc_id": "EBA-GL-CWA-MCD",
+      "source": "EBA",
+      "country": "EU",
+      "level": "eu",
+      "language": "en",
+      "title": "EBA issues guidelines in support of the implementation of the Mortgage Credit Directive",
+      "published": "2016-03-21",
+      "date_note": "Set to the date the guidelines apply (21 March 2016, stated on the page); the press release date was not checked.",
+      "effective_date": "2016-03-21",
+      "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-issues-guidelines-support-implementation-mortgage-credit",
+      "articles": [
+        {
+          "ref": "Press release",
+          "text": "The Guidelines on creditworthiness assessment establish requirements for verifying consumers' income, documenting and retaining information, identifying and preventing misrepresented information, assessing consumers' ability to meet their obligations under the credit agreement, considering allowances for consumers' committed and other non-discretionary expenditures, as well as allowances for potential future negative scenarios."
+        }
+      ],
+      "label": {
+        "relevant": true,
+        "obligations": 1
+      }
+    }
+  ]
+}

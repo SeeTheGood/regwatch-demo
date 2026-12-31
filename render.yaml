@@ -1,0 +1,16 @@
+# Apply only from a clean, standalone demo export.
+services:
+  - type: web
+    name: regwatch-demo
+    runtime: docker
+    plan: free
+    numInstances: 1
+    autoDeployTrigger: "off"
+    dockerContext: .
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: REGWATCH_DEMO
+        value: "1"
+      - key: REGWATCH_USE_LLM
+        value: "0"

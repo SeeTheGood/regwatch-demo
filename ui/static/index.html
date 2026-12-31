@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RegWatch · Problem &amp; Solution</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" />
+  <link rel="stylesheet" href="/static/styles.css?v=39" />
+</head>
+<body>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#research" aria-label="RegWatch home">Reg<span>Watch</span></a>
+      <nav id="proto-nav" class="proto-nav" aria-label="Pages">
+        <a href="#research" data-page="research">Problem &amp; Solution</a>
+        <a href="#inbox" data-page="work">Review queue</a>
+        <a href="#sources" data-page="sources">Sources</a>
+        <a href="#audit" data-page="audit">Audit trail</a>
+      </nav>
+      <button type="button" class="linkbtn proto-restart" id="run-btn" hidden disabled>Scan again</button>
+    </div>
+  </header>
+  <div id="connection" class="banner wrap" role="alert" hidden>Workspace unavailable. <button type="button" class="linkbtn" id="retry">Reconnect</button></div>
+  <div class="banner wrap" id="source-banner" role="status" hidden></div>
+  <div class="banner wrap" id="notice" role="status" hidden></div>
+  <div id="content" tabindex="-1"></div>
+
+  <main class="wrap page" id="view-research" aria-labelledby="question">
+    <header class="page-head">
+      <h1 id="question">Never miss a rule change across EU financial regulation</h1>
+      <p class="lede">Agent-assisted monitoring, with people in charge of the decisions that matter.</p>
+      <div class="actions">
+        <a href="#inbox" class="btn primary">Start the sample review</a>
+      </div>
+      <p class="next-page"><a href="#how">See how it works</a></p>
+    </header>
+    <div class="split">
+      <section class="card">
+        <h2>The problem</h2>
+        <ul>
+          <li>Updates are spread across many EU and national sources.</li>
+          <li>Manual scanning is slow and easy to get wrong.</li>
+          <li>It is hard to see which policies and teams a change affects.</li>
+          <li>Evidence of who reviewed what is scattered.</li>
+        </ul>
+      </section>
+      <section class="card card-dark">
+        <h2>The solution</h2>
+        <ul>
+          <li>One continuous scan of selected regulatory sources.</li>
+          <li>Plain-language summaries linked to the original text.</li>
+          <li>Impact mapped to an accountable owner.</li>
+          <li>Every action logged and traceable.</li>
+        </ul>
+      </section>
+    </div>
+    <section id="how" class="page-section">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>1. Scan</h3>
+          <p>Watch official EU and regulator sources.</p>
+        </div>
+        <div class="step">
+          <h3>2. Triage</h3>
+          <p>Classify, de-duplicate, score relevance.</p>
+        </div>
+        <div class="step">
+          <h3>3. Assess</h3>
+          <p>Map each change to policies and owners.</p>
+        </div>
+        <div class="step">
+          <h3>4. Act</h3>
+          <p>Route to one of three execution tiers, with an audit trail.</p>
+        </div>
+      </div>
+    </section>
+    <section id="overview" class="page-section">
+      <h2 id="overview-title">How decisions are routed</h2>
+      <p class="lede">The tier applies to an example change, not to a whole regulation.</p>
+      <div class="split">
+        <div class="tier-card">
+          <span class="chip-tier chip-t1">Tier 1 · Fully automated</span>
+          <p>Agents collect, tag and summarise. Humans spot-check.</p>
+        </div>
+        <div class="tier-card">
+          <span class="chip-tier chip-t2">Tier 2 · Human review required</span>
+          <p>Agents draft the impact; a compliance officer approves.</p>
+        </div>
+        <div class="tier-card">
+          <span class="chip-tier chip-t3">Tier 3 · Human-led</span>
+          <p>Legal interprets and decides; agents only gather evidence.</p>
+        </div>
+      </div>
+      <p class="small muted" id="page1-limits">8 sample publications · 6 regulators · not a live feed. Policies and tasks are fictional. Independent research prototype. No institutional affiliation. Not legal advice.</p>
+      <p class="next-page"><a href="#inbox">Open the review queue →</a></p>
+    </section>
+  </main>
+
+  <main class="wrap page" id="view-work" hidden aria-labelledby="work-title">
+    <header class="page-head" id="work-head">
+      <h1 id="work-title">Review queue</h1>
+      <p class="lede">Publications awaiting a decision, the tasks they create, and policy coverage gaps — on one page.</p>
+      <div class="actions">
+        <button type="button" class="btn primary js-start" id="start" disabled>Start sample scan</button>
+      </div>
+      <nav class="page-jump" id="work-jump" aria-label="On this page">
+        <a href="#inbox">Queue <span id="jump-queue-count" class="nav-count" hidden></span></a>
+        <a href="#tasks">My tasks <span id="nav-tasks-count" class="nav-count" hidden></span></a>
+        <a href="#gaps">Gaps <span id="nav-gaps-count" class="nav-count" hidden></span></a>
+      </nav>
+    </header>
+    <section id="scan" class="panel" hidden>
+      <h2 id="scan-title">Review queue</h2>
+      <p id="scan-text" role="status"></p>
+      <button type="button" class="btn primary forward" id="guide-scan" disabled>Start sample scan</button>
+    </section>
+    <section id="inbox" class="panel" hidden>
+      <div class="panel-head">
+        <h2>Review queue</h2>
+        <div class="toolbar">
+          <span id="queue-count" role="status"></span>
+          <button type="button" id="f-action" class="linkbtn">Show all publications</button>
+        </div>
+      </div>
+      <details id="queue-filters" class="fold">
+        <summary>Search &amp; filters</summary>
+        <div class="filters">
+          <label for="search" class="sr-only">Search regulations</label>
+          <input id="search" type="search" placeholder="Title, regulator or article" />
+          <label class="sr-only" for="f-reg">Regulator</label>
+          <select id="f-reg"><option value="">All regulators</option></select>
+          <label class="sr-only" for="f-regime">Regime</label>
+          <select id="f-regime"><option value="">All regimes</option></select>
+          <label class="sr-only" for="f-level">Supervisory level</label>
+          <select id="f-level"><option value="">EU · Home · Host</option><option>EU</option><option>Home</option><option>Host</option></select>
+        </div>
+      </details>
+      <ul class="queue-list" id="queue"></ul>
+      <details class="fold">
+        <summary>Scan summary</summary>
+        <p id="institution"></p>
+        <p id="scan-meta"></p>
+        <p id="kpis"></p>
+        <p>Agents can archive publications without human review. Show all publications to include any automatic archives from this scan.</p>
+        <a href="#sources">Check sources</a>
+      </details>
+    </section>
+    <section class="panel" id="view-tasks" hidden>
+      <div class="panel-head">
+        <h2 id="tasks">My tasks</h2>
+      </div>
+      <p id="tasks-summary"></p>
+      <details class="fold" id="tasks-filters">
+        <summary>Search &amp; filters</summary>
+        <div class="filters">
+          <label for="t-search" class="sr-only">Search tasks</label>
+          <input id="t-search" type="search" placeholder="Search task, regulator…" />
+          <button type="button" class="chip" id="t-mine" aria-pressed="false">Only mine</button>
+          <button type="button" class="chip" id="t-unassigned" aria-pressed="false">Unassigned only</button>
+          <button type="button" class="chip" id="t-soon" aria-pressed="false">Due in 30 days</button>
+          <label class="sr-only" for="t-owner">Owner</label>
+          <select id="t-owner"><option value="">All owners</option></select>
+          <label class="sr-only" for="t-reg">Regulator</label>
+          <select id="t-reg"><option value="">All regulators</option></select>
+          <label class="sr-only" for="t-prio">Priority</label>
+          <select id="t-prio"><option value="">All priorities</option><option>P1</option><option>P2</option><option>P3</option></select>
+        </div>
+      </details>
+      <div id="tasks-body"></div>
+    </section>
+    <section class="panel" id="view-gaps" hidden>
+      <div class="panel-head">
+        <h2 id="gaps">Gaps</h2>
+      </div>
+      <p id="gaps-summary"></p>
+      <p class="muted">Coverage labels from this scan — distinct from Overview execution tiers (fully automated, human review, human-led): <span class="kind-gap">Confirmed regulatory gap</span>, <span class="kind-weak">Gap requiring human review</span>, and <span class="kind-match">Matched / covered</span>.</p>
+      <details class="fold" id="gaps-filters">
+        <summary>Search &amp; filters</summary>
+        <div class="filters">
+          <label for="g-search" class="sr-only">Search gaps</label>
+          <input id="g-search" type="search" placeholder="Search requirement, regulator…" />
+          <label class="sr-only" for="g-kind">Type</label>
+          <select id="g-kind"><option value="">All types</option><option value="gap">Confirmed regulatory gap</option><option value="weak">Gap requiring human review</option><option value="match">Matched / covered</option></select>
+          <label class="sr-only" for="g-reg">Regulator</label>
+          <select id="g-reg"><option value="">All regulators</option></select>
+        </div>
+      </details>
+      <div id="gaps-body"></div>
+    </section>
+    <article id="detail" class="panel reading" tabindex="-1" hidden></article>
+  </main>
+
+  <main class="wrap page" id="view-sources" hidden aria-labelledby="sources-title">
+    <header class="page-head">
+      <h1 id="sources-title">Sources</h1>
+      <p class="lede">The regulators this scan is configured to watch, and whether each source could be read.</p>
+    </header>
+    <section class="panel">
+      <p id="sources-summary"></p>
+      <p class="muted">Status reflects the sample files, not the live websites. An unavailable source can hide changes.</p>
+      <div id="sources-body"></div>
+    </section>
+  </main>
+
+  <main class="wrap page" id="view-audit" hidden aria-labelledby="audit-title">
+    <header class="page-head">
+      <h1 id="audit-title">Audit trail</h1>
+      <p class="lede">A hash-chained log of agent and reviewer actions. The chain checks consistency, not completeness, legal correctness, or reviewer identity.</p>
+      <p class="next-page"><a href="#inbox" id="audit-back">← Review queue</a></p>
+    </header>
+    <section class="panel">
+      <p id="audit-scope" hidden></p>
+      <div class="toolbar">
+        <span id="audit-summary" role="status"></span>
+        <button type="button" class="linkbtn" id="audit-clear" hidden>Show all events</button>
+      </div>
+      <details class="fold" id="audit-filters">
+        <summary>Search &amp; filters</summary>
+        <div class="filters">
+          <label for="a-search" class="sr-only">Search audit trail</label>
+          <input id="a-search" type="search" placeholder="Search action, document, detail…" />
+          <label class="sr-only" for="a-actor">Actor</label>
+          <select id="a-actor"><option value="">All actors</option></select>
+          <label class="sr-only" for="a-reg">Regulator</label>
+          <select id="a-reg"><option value="">All regulators</option></select>
+        </div>
+      </details>
+      <details class="fold" id="integrity">
+        <summary id="chain"></summary>
+        <p>The hash chain checks consistency, not completeness, legal correctness or reviewer identity. Only the latest 500 events are shown. Open an event for its details and hash prefix.</p>
+      </details>
+      <div id="audit-body"></div>
+    </section>
+  </main>
+
+  <datalist id="owner-list"></datalist>
+
+  <footer class="foot wrap">
+    <span>Independent research prototype. No institutional or regulatory affiliation. Not legal advice.</span>
+    <p id="sample-mode" class="small muted">8 sample publications · 6 regulators · No live feeds</p>
+    <a id="about" href="#research">Research &amp; limitations</a>
+  </footer>
+  <details class="fold wrap" id="limitations">
+    <summary>Limitations</summary>
+    <p id="mode"></p>
+    <p>Agents screen publications and can archive one without human review. For items in the queue, only a reviewer can approve tasks. Try finding a duty that never made the list.</p>
+    <p>These eight public excerpts informed development. They can’t show how accurately the system handles new rules or whether human review prevents errors. The policies and tasks are fictional. Reviewer names are labels, not verified identities.</p>
+  </details>
+
+  <script src="/static/app.js?v=36"></script>
+</body>
+</html>

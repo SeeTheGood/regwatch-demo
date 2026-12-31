@@ -1,0 +1,33 @@
+{
+  "_note": "REAL excerpts in Spanish, retrieved 2026-12-06 via Tavily from cnmv.es (press release on the CFD intervention resolution). English renderings added for the offline reasoner. Label is illustrative.",
+  "items": [
+    {
+      "doc_id": "CNMV-RES-CFD-2023",
+      "source": "CNMV",
+      "country": "ES",
+      "level": "host",
+      "language": "es",
+      "title": "Resolución de la CNMV sobre medidas de intervención en CFD y otros instrumentos apalancados",
+      "published": "2023-07-12",
+      "date_note": "Publication date as reported by the search index; not checked on the page.",
+      "effective_date": null,
+      "url": "https://www.cnmv.es/webservices/verdocumento/ver?t=%7B2532edfa-ada6-49a3-8e73-1061418aba2e%7D",
+      "articles": [
+        {
+          "ref": "Parte 1",
+          "text": "En la primera se establece la prohibición de la publicidad de CFD dirigida a minoristas o al público en general, el patrocinio de eventos (incluidos los deportivos), así como la publicidad de marca y el uso de figuras de relevancia pública.",
+          "en": "The first part prohibits advertising of CFDs aimed at retail clients or the general public, sponsorship of events (including sports events), brand advertising and the use of public figures."
+        },
+        {
+          "ref": "Resumen",
+          "text": "Se limita el apalancamiento máximo al que pueden quedar expuestos los minoristas en futuros y opciones y se obliga al proveedor al cierre de posiciones cuando la posición descienda del 50% de la garantía inicial, lo que limita las pérdidas",
+          "en": "Maximum leverage for retail clients in futures and options is limited, and the provider is required to close positions when the position falls below 50% of the initial margin, which limits losses"
+        }
+      ],
+      "label": {
+        "relevant": true,
+        "obligations": 2
+      }
+    }
+  ]
+}

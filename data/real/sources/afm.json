@@ -1,0 +1,28 @@
+{
+  "_note": "REAL excerpt in Dutch, retrieved 2026-12-06 via Tavily from afm.nl. English rendering added for the offline reasoner. Label is illustrative.",
+  "items": [
+    {
+      "doc_id": "AFM-TOELICHTING-ESMA-COMPLEX",
+      "source": "AFM",
+      "country": "NL",
+      "level": "host",
+      "language": "nl",
+      "title": "Toelichting AFM op richtsnoeren ESA – complexe schuldinstrumenten en gestructureerde deposito's",
+      "published": "2026-12-06",
+      "date_note": "Page date not shown; retrieval date used. The ESMA guidelines it explains were published on 4 February 2016.",
+      "effective_date": null,
+      "url": "https://www.afm.nl/nl-nl/sector/themas/verplichtingen-voor-ondernemingen/beleidsuitingen/toelichting-afm-op-richtsnoeren-esa",
+      "articles": [
+        {
+          "ref": "Wat houden de richtsnoeren in?",
+          "text": "Beleggingsondernemingen moeten een passendheidstoets uitvoeren voordat de consument een beleggingsdienst zónder advies afneemt om te waarborgen dat de consument over voldoende kennis en ervaring beschikt. De passendheidstoets hoeft niet te worden uitgevoerd als aan een aantal criteria wordt voldaan.",
+          "en": "Investment firms must carry out an appropriateness test before the consumer uses an investment service without advice, to ensure that the consumer has sufficient knowledge and experience. The appropriateness test does not have to be carried out if a number of criteria are met."
+        }
+      ],
+      "label": {
+        "relevant": true,
+        "obligations": 1
+      }
+    }
+  ]
+}
