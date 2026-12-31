@@ -6,7 +6,7 @@
   <title>RegWatch · Problem &amp; Solution</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" />
-  <link rel="stylesheet" href="/static/styles.css?v=39" />
+  <link rel="stylesheet" href="/static/styles.css?v=40" />
 </head>
 <body>
   <a href="#content" class="skip-link">Skip to content</a>
@@ -15,7 +15,7 @@
       <a class="brand" href="#research" aria-label="RegWatch home">Reg<span>Watch</span></a>
       <nav id="proto-nav" class="proto-nav" aria-label="Pages">
         <a href="#research" data-page="research">Problem &amp; Solution</a>
-        <a href="#inbox" data-page="work">Review queue</a>
+        <a href="#inbox" data-page="work">New regulations need review</a>
         <a href="#sources" data-page="sources">Sources</a>
         <a href="#audit" data-page="audit">Audit trail</a>
       </nav>
@@ -95,31 +95,31 @@
         </div>
       </div>
       <p class="small muted" id="page1-limits">8 sample publications · 6 regulators · not a live feed. Policies and tasks are fictional. Independent research prototype. No institutional affiliation. Not legal advice.</p>
-      <p class="next-page"><a href="#inbox">Open the review queue →</a></p>
+      <p class="next-page"><a href="#inbox">Open new regulations that need review →</a></p>
     </section>
   </main>
 
   <main class="wrap page" id="view-work" hidden aria-labelledby="work-title">
     <header class="page-head" id="work-head">
-      <h1 id="work-title">Review queue</h1>
-      <p class="lede">Publications awaiting a decision, the tasks they create, and policy coverage gaps — on one page.</p>
+      <h1 id="work-title">New regulations need review</h1>
+      <p class="lede">These publications still need a person. Agents can archive one they mark as not relevant, with no reviewer. Gaps with internal policies, and tasks after you approve, are on this page.</p>
       <div class="actions">
         <button type="button" class="btn primary js-start" id="start" disabled>Start sample scan</button>
       </div>
       <nav class="page-jump" id="work-jump" aria-label="On this page">
-        <a href="#inbox">Queue <span id="jump-queue-count" class="nav-count" hidden></span></a>
+        <a href="#inbox">New regulations <span id="jump-queue-count" class="nav-count" hidden></span></a>
         <a href="#tasks">My tasks <span id="nav-tasks-count" class="nav-count" hidden></span></a>
-        <a href="#gaps">Gaps <span id="nav-gaps-count" class="nav-count" hidden></span></a>
+        <a href="#gaps">Gaps with internal policies <span id="nav-gaps-count" class="nav-count" hidden></span></a>
       </nav>
     </header>
     <section id="scan" class="panel" hidden>
-      <h2 id="scan-title">Review queue</h2>
+      <h2 id="scan-title">New regulations need review</h2>
       <p id="scan-text" role="status"></p>
       <button type="button" class="btn primary forward" id="guide-scan" disabled>Start sample scan</button>
     </section>
     <section id="inbox" class="panel" hidden>
       <div class="panel-head">
-        <h2>Review queue</h2>
+        <h2>New regulations need review</h2>
         <div class="toolbar">
           <span id="queue-count" role="status"></span>
           <button type="button" id="f-action" class="linkbtn">Show all publications</button>
@@ -173,10 +173,10 @@
     </section>
     <section class="panel" id="view-gaps" hidden>
       <div class="panel-head">
-        <h2 id="gaps">Gaps</h2>
+        <h2 id="gaps">Gaps with internal policies</h2>
       </div>
       <p id="gaps-summary"></p>
-      <p class="muted">Coverage labels from this scan — distinct from Overview execution tiers (fully automated, human review, human-led): <span class="kind-gap">Confirmed regulatory gap</span>, <span class="kind-weak">Gap requiring human review</span>, and <span class="kind-match">Matched / covered</span>.</p>
+      <p class="muted">Where this scan matches, weakly matches, or misses a fictional internal policy — distinct from execution tiers (fully automated, human review, human-led): <span class="kind-gap">Confirmed regulatory gap</span>, <span class="kind-weak">Gap requiring human review</span>, and <span class="kind-match">Matched / covered</span>.</p>
       <details class="fold" id="gaps-filters">
         <summary>Search &amp; filters</summary>
         <div class="filters">
@@ -209,7 +209,7 @@
     <header class="page-head">
       <h1 id="audit-title">Audit trail</h1>
       <p class="lede">A hash-chained log of agent and reviewer actions. The chain checks consistency, not completeness, legal correctness, or reviewer identity.</p>
-      <p class="next-page"><a href="#inbox" id="audit-back">← Review queue</a></p>
+      <p class="next-page"><a href="#inbox" id="audit-back">← New regulations need review</a></p>
     </header>
     <section class="panel">
       <p id="audit-scope" hidden></p>
@@ -250,6 +250,6 @@
     <p>These eight public excerpts informed development. They can’t show how accurately the system handles new rules or whether human review prevents errors. The policies and tasks are fictional. Reviewer names are labels, not verified identities.</p>
   </details>
 
-  <script src="/static/app.js?v=36"></script>
+  <script src="/static/app.js?v=40"></script>
 </body>
 </html>

@@ -137,7 +137,7 @@
 
   const TITLES = {
     research: "Problem & Solution",
-    work: "Review queue",
+    work: "New regulations need review",
     sources: "Sources",
     audit: "Audit trail",
   };
@@ -239,7 +239,7 @@
         <strong>${esc(m.name)}</strong>
         <span class="sub">${esc(m.note)}</span>
       </li>`).join("")}</ul>
-      <a href="#gaps">Open Gaps</a>`;
+      <a href="#gaps">Open gaps with internal policies</a>`;
     return `<div class="toolbar">${publication(i)}${sourceLink(i)}</div>
       ${flags.map(f => `<p class="warning">${esc(f)}</p>`).join("")}
       ${isCase(i) ? `<aside class="prompt">
@@ -289,7 +289,7 @@
       ["reject", "Not applicable", "Close without creating tasks."]];
     return `<div class="toolbar">
         <button type="button" class="linkbtn" data-item="${esc(i.id)}">← Back to evidence</button>
-        <a href="#inbox">Review queue</a>
+        <a href="#inbox">New regulations need review</a>
       </div>
       <h1>Review &amp; decide</h1>${publication(i)}
       <h2 id="plan" tabindex="-1">Proposed tasks</h2>${taskPlan(i, true)}
@@ -319,7 +319,7 @@
 
   function renderDetail(i) {
     const box = $("detail");
-    const back = `<a href="#inbox">← Review queue</a>`;
+    const back = `<a href="#inbox">← New regulations need review</a>`;
     if (i.decision) {
       const d = i.decision;
       box.innerHTML = `${back}<section id="receipt" tabindex="-1">
@@ -399,7 +399,7 @@
     $("tasks-filters").hidden = !all.length;
     $("tasks-summary").textContent = all.length ? `${all.length} open · ${unassigned} unassigned · ${overdue} overdue. Owner changes save immediately as ${me || state.reviewer}.` : "";
     if (!all.length) {
-      $("tasks-body").innerHTML = `<p class="empty">No tasks yet. Approve an item in the Review queue and its tasks appear here.</p>`;
+      $("tasks-body").innerHTML = `<p class="empty">No tasks yet. Approve an item under New regulations need review and its tasks appear here.</p>`;
       return;
     }
     if (!rows.length) {
@@ -498,7 +498,7 @@
     const events = item ? a.rows.filter(r => r.doc_id === item.doc_id) : a.rows;
     $("audit-scope").hidden = !item;
     $("audit-scope").textContent = item ? `${item.regulator} · ${item.title}` : "";
-    $("audit-back").textContent = item ? "← Back to publication" : "← Review queue";
+    $("audit-back").textContent = item ? "← Back to publication" : "← New regulations need review";
     $("audit-filters").hidden = !events.length;
     $("integrity").hidden = !a.count && a.ok;
     $("chain").textContent = a.ok ? "Hash chain verified" : "Hash chain check failed";
