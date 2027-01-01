@@ -10,7 +10,7 @@
   const TIER = {
     gap: "Confirmed regulatory gap",
     weak: "Gap requiring human review",
-    match: "Matched / covered",
+    match: "Covered by internal policies",
   };
 
   let state = null;
@@ -163,11 +163,12 @@
     $("run-btn").hidden = !hasResults();
     $("run-btn").disabled = busy() || saving;
     $("run-btn").textContent = s.demo_mode ? "Restart demo" : "Scan again";
-    const startLabel = busy() ? "Scanning…" : hasResults() ? "Continue review" : "Start sample scan";
+    const startLabel = busy() ? "Scanning…" : "Start sample scan";
     document.querySelectorAll(".js-start").forEach((btn) => {
       btn.disabled = busy() || saving;
       btn.textContent = startLabel;
     });
+    $("start-wrap").hidden = hasResults();
     const down = Object.keys(s.sources_down || {});
     $("source-banner").hidden = !down.length || view === "research";
     $("work-jump").hidden = view !== "work" || !!current() || busy() || !hasResults();
@@ -206,14 +207,9 @@
     $("f-action").hidden = !state.items.length;
     const empty = !state.items.length ? "No new publications in this scan." :
       needsAction && !pending().length ? "No pending reviews. Show all publications to revisit decisions and automatic archives." : "Nothing matches these filters.";
-    const spotlight = caseItem();
-    $("queue-intro").hidden = !spotlight;
-    $("queue-intro").innerHTML = spotlight ? `<p class="eyebrow">One publication from this scan</p>
-      <p>The list below is the full sample. Open the BaFin ICT item and compare excerpt 2 with what the agents found.</p>
-      <button type="button" class="btn primary" data-item="${esc(spotlight.id)}">Open the BaFin publication</button>` : "";
     $("queue").innerHTML = items.map((i) => `<li>
       <button type="button" class="qbtn" data-item="${esc(i.id)}">
-        <span class="small">${esc(i.regulator)} · ${esc(i.status)}${isCase(i) && !DONE.has(i.status_key) ? " · Start here" : ""}</span>
+        <span class="small">${esc(i.regulator)} · ${esc(i.status)}</span>
         <strong>${esc(i.title)}</strong>
         ${!DONE.has(i.status_key) ? `<span class="small muted">${esc(i.queue_due)}</span>` : ""}
       </button></li>`).join("") || `<li class="empty">${empty}</li>`;
@@ -562,7 +558,7 @@
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if (e.target.closest(".js-start")) {
       if (e.target.closest(".js-start").disabled) return;
-      hasResults() ? showWorkQueue() : startScan();
+      startScan();
       return;
     }
     const link = e.target.closest('a[href^="#"]');
@@ -806,10 +802,7 @@
     showViews("work");
     if (navigation !== "restore") history[`${navigation}State`]({ item: null, stage: "queue" }, "", "#inbox");
     render();
-    jump(caseItem() ? "queue-intro" : "inbox");
-  }
-  function caseItem() {
-    return (state?.items || []).find((i) => isCase(i) && !DONE.has(i.status_key));
+    jump("inbox");
   }
 
   function resetDrafts() {

@@ -242,8 +242,6 @@ summary::-webkit-details-marker { display: none; }
 .qbtn span:first-child { color: var(--link); }
 .publication { flex: 1 1 360px; color: var(--muted); margin: 0; }
 .prompt { background: var(--wash); padding: clamp(16px, 3vw, 28px); border-left: 3px solid var(--green); margin-top: 22px; }
-#queue-intro { margin-top: 8px; }
-#queue-intro .btn { margin-top: 8px; }
 blockquote { margin: 10px 0; font: 400 clamp(21px, 2.3vw, 27px)/1.35 var(--display); }
 .original blockquote { font-size: 19px; }
 .requirements { padding-inline-start: 22px; }

@@ -145,7 +145,7 @@ def _impact(mapping: dict[str, Any] | None, obligations: list[dict[str, Any]]) -
                     "owner": h["owner"], "fit": round(h["score"], 2), "policy_id": h["policy_id"],
                     "note": (f"Needs human review · Check with {h['owner']} whether this covers the "
                              f"requirement. Match score: {h['score']:.2f}."
-                             if weak else f"Matched coverage · owner {h['owner']} · score {h['score']:.2f}")})
+                             if weak else f"Covered by internal policies · owner {h['owner']} · score {h['score']:.2f}")})
     summaries = {o["obl_id"]: o["summary_en"] for o in obligations}
     for g in _uncovered(mapping, obligations):
         out.insert(0, {"kind": "gap", "name": "Confirmed regulatory gap: no clear match for this requirement",

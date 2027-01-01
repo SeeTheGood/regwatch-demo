@@ -6,7 +6,7 @@
   <title>RegWatch · Problem &amp; Solution</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" />
-  <link rel="stylesheet" href="/static/styles.css?v=41" />
+  <link rel="stylesheet" href="/static/styles.css?v=45" />
 </head>
 <body>
   <a href="#content" class="skip-link">Skip to content</a>
@@ -103,7 +103,7 @@
     <header class="page-head" id="work-head">
       <h1 id="work-title">New regulations need review</h1>
       <p class="lede">These publications still need a person. Open one to see the source next to what the agents found. Agents can archive an item they mark as not relevant, with no reviewer. Gaps with internal policies, and tasks after you approve, are on this page.</p>
-      <div class="actions">
+      <div class="actions" id="start-wrap">
         <button type="button" class="btn primary js-start" id="start" disabled>Start sample scan</button>
       </div>
       <nav class="page-jump" id="work-jump" aria-label="On this page">
@@ -125,7 +125,7 @@
           <button type="button" id="f-action" class="linkbtn">Show all publications</button>
         </div>
       </div>
-      <aside id="queue-intro" class="prompt" hidden tabindex="-1"></aside>
+      <ul class="queue-list" id="queue"></ul>
       <details id="queue-filters" class="fold">
         <summary>Search &amp; filters</summary>
         <div class="filters">
@@ -139,7 +139,6 @@
           <select id="f-level"><option value="">EU · Home · Host</option><option>EU</option><option>Home</option><option>Host</option></select>
         </div>
       </details>
-      <ul class="queue-list" id="queue"></ul>
       <details class="fold">
         <summary>Scan summary</summary>
         <p id="institution"></p>
@@ -177,14 +176,14 @@
         <h2 id="gaps">Gaps with internal policies</h2>
       </div>
       <p id="gaps-summary"></p>
-      <p class="muted">Where this scan matches, weakly matches, or misses a fictional internal policy — distinct from execution tiers (fully automated, human review, human-led): <span class="kind-gap">Confirmed regulatory gap</span>, <span class="kind-weak">Gap requiring human review</span>, and <span class="kind-match">Matched / covered</span>.</p>
+      <p class="muted">Whether a new duty already has a fictional internal policy, needs a person to check, or has no match — distinct from execution tiers (fully automated, human review, human-led): <span class="kind-gap">Confirmed regulatory gap</span>, <span class="kind-weak">Gap requiring human review</span>, and <span class="kind-match">Covered by internal policies</span>.</p>
       <details class="fold" id="gaps-filters">
         <summary>Search &amp; filters</summary>
         <div class="filters">
           <label for="g-search" class="sr-only">Search gaps</label>
           <input id="g-search" type="search" placeholder="Search requirement, regulator…" />
           <label class="sr-only" for="g-kind">Type</label>
-          <select id="g-kind"><option value="">All types</option><option value="gap">Confirmed regulatory gap</option><option value="weak">Gap requiring human review</option><option value="match">Matched / covered</option></select>
+          <select id="g-kind"><option value="">All types</option><option value="gap">Confirmed regulatory gap</option><option value="weak">Gap requiring human review</option><option value="match">Covered by internal policies</option></select>
           <label class="sr-only" for="g-reg">Regulator</label>
           <select id="g-reg"><option value="">All regulators</option></select>
         </div>
@@ -251,6 +250,6 @@
     <p>These eight public excerpts informed development. They can’t show how accurately the system handles new rules or whether human review prevents errors. The policies and tasks are fictional. Reviewer names are labels, not verified identities.</p>
   </details>
 
-  <script src="/static/app.js?v=41"></script>
+  <script src="/static/app.js?v=45"></script>
 </body>
 </html>
