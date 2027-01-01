@@ -206,9 +206,14 @@
     $("f-action").hidden = !state.items.length;
     const empty = !state.items.length ? "No new publications in this scan." :
       needsAction && !pending().length ? "No pending reviews. Show all publications to revisit decisions and automatic archives." : "Nothing matches these filters.";
+    const spotlight = caseItem();
+    $("queue-intro").hidden = !spotlight;
+    $("queue-intro").innerHTML = spotlight ? `<p class="eyebrow">One publication from this scan</p>
+      <p>The list below is the full sample. Open the BaFin ICT item and compare excerpt 2 with what the agents found.</p>
+      <button type="button" class="btn primary" data-item="${esc(spotlight.id)}">Open the BaFin publication</button>` : "";
     $("queue").innerHTML = items.map((i) => `<li>
       <button type="button" class="qbtn" data-item="${esc(i.id)}">
-        <span class="small">${esc(i.regulator)} · ${esc(i.status)}</span>
+        <span class="small">${esc(i.regulator)} · ${esc(i.status)}${isCase(i) && !DONE.has(i.status_key) ? " · Start here" : ""}</span>
         <strong>${esc(i.title)}</strong>
         ${!DONE.has(i.status_key) ? `<span class="small muted">${esc(i.queue_due)}</span>` : ""}
       </button></li>`).join("") || `<li class="empty">${empty}</li>`;
@@ -243,7 +248,9 @@
     return `<div class="toolbar">${publication(i)}${sourceLink(i)}</div>
       ${flags.map(f => `<p class="warning">${esc(f)}</p>`).join("")}
       ${isCase(i) ? `<aside class="prompt">
-        <p class="eyebrow">BaFin · Excerpt 2 · Translation</p>
+        <p class="eyebrow">Compare excerpt 2 with what the agents found</p>
+        <p><strong>Did the agents catch the register duty?</strong></p>
+        <p class="small muted">BaFin · Excerpt 2 · Translation</p>
         <blockquote>“You record your ICT contractual arrangements in a register of information.”</blockquote>
         <details class="original"><summary>Original German</summary><blockquote lang="de">Ihre IKT-Vertragsbeziehungen erfassen Sie in einem Informationsregister.</blockquote></details>
       </aside>` : ""}
@@ -338,7 +345,8 @@
       box.innerHTML = decisionForm(i);
       updateChoice();
     } else {
-      box.innerHTML = `${back}<h1>${isCase(i) ? "Did the agents catch the register duty?" : "Check the evidence"}</h1>
+      box.innerHTML = `${back}<p class="eyebrow">Publication from this scan</p>
+        <h1>Check the evidence</h1>
         ${evidence(i)}
         <div class="actions"><button type="button" class="btn primary forward" id="guide-decision">Review &amp; decide</button></div>`;
     }
@@ -554,7 +562,7 @@
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if (e.target.closest(".js-start")) {
       if (e.target.closest(".js-start").disabled) return;
-      hasResults() ? walkthrough() : startScan();
+      hasResults() ? showWorkQueue() : startScan();
       return;
     }
     const link = e.target.closest('a[href^="#"]');
@@ -791,18 +799,17 @@
   });
 
   let guidedScan = false;
-  function walkthrough(navigation = "push") {
-    const items = pending();
-    const item = items.find((i) => i.doc_id === CASE_ID) || items.find((i) => i.requirements.length) || items[0] || state.items?.[0];
-    if (item) showPublication(item, navigation);
-    else {
-      view = "work";
-      selected = null;
-      step = "queue";
-      showViews("work");
-      if (navigation !== "restore") history[`${navigation}State`]({ item: null, stage: "queue" }, "", "#inbox");
-      render();
-    }
+  function showWorkQueue(navigation = "push") {
+    view = "work";
+    selected = null;
+    step = "queue";
+    showViews("work");
+    if (navigation !== "restore") history[`${navigation}State`]({ item: null, stage: "queue" }, "", "#inbox");
+    render();
+    jump(caseItem() ? "queue-intro" : "inbox");
+  }
+  function caseItem() {
+    return (state?.items || []).find((i) => isCase(i) && !DONE.has(i.status_key));
   }
 
   function resetDrafts() {
@@ -820,7 +827,7 @@
     if (guidedScan && state.status !== "running") {
       guidedScan = false;
       if (state.status === "done" && view === "work") {
-        walkthrough("replace");
+        showWorkQueue("replace");
         return;
       }
     }
